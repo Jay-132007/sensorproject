@@ -9,3 +9,5 @@ MONGO_DB_URL="mongodb+srv://nadkarnijay14_db_user:1IplOf6rNucJfeA6@clustersensor
 
 MODEL_FILE_NAME="model"
 MODEL_FILE_EXTENSION=".pkl"
+
+artifact_folder="artifacts"

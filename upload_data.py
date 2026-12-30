@@ -4,7 +4,7 @@ import pandas as pd
 import numpy as np
 
 # url 
-uri="mongodb+srv://nadkarnijay14_db_user:1IplOf6rNucJfeA6@clustersensor.bqr8l1s.mongodb.net/"
+uri="MONGO_DB_URL"
 
 # create new client 
 client=MongoClient(uri)
