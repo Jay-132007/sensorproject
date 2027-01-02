@@ -51,6 +51,8 @@ class DataTransformation:
                     scalar_step
                 ]
             )
+            
+            return processor
 
         except Exception as e :
             raise CustomException(e,sys)

@@ -9,6 +9,7 @@ from src.exception import CustomException
 from src.utils.main_utils import MainUtils
 from dataclasses import dataclass
 from src.logger import logging
+import certifi
 
 @dataclass
 class DataIngestionConfig():
@@ -22,10 +23,13 @@ class DataIngestion:
 
     def export_collection_as_dataframe(self,collection_name,db_name):
         try :
-            mongo_client=MongoClient(MONGO_DB_URL)
+            mongo_client = MongoClient(
+            MONGO_DB_URL,
+            tlsCAFile=certifi.where()
+            )
             collection=mongo_client[db_name][collection_name]
 
-            df=pd.DataFrame(list(collection).find())
+            df=pd.DataFrame(list(collection.find()))
             if "_id" in df.columns.to_list():
                 df=df.drop(columns=["_id"],axis=1)
 
@@ -43,11 +47,11 @@ class DataIngestion:
             os.makedirs(raw_file_path,exist_ok=True)
 
             sensor_data=self.export_collection_as_dataframe(
-                collection_name="MONGO_COLLECTION_NAME",
-                db_name="MONGO_DATABASE_NAME"
+                collection_name=MONGO_COLLECTION_NAME,
+                db_name=MONGO_DATABASE_NAME
             )
 
-            logging.info("saving the exported data into feature store file path:{raw_file_path}")
+            logging.info(f"saving the exported data into feature store file path:{raw_file_path}")
 
             feature_store_file_path=os.path.join(raw_file_path,"wafer_fault.csv")
 
